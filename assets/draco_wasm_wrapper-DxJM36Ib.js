@@ -1,1 +1,1 @@
-var $jscomp=$jscomp||{};$jscomp.scope={};$jscomp.arrayIteratorImpl=function
+var $jscomp=$jscomp||{};
