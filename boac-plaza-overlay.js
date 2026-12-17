@@ -1,14 +1,20 @@
 // Boac Plaza GLB overlay - loads 4 models into game scene
+// Positions use REAL coordinates (lat/lon) converted via world.fromLatLon.
+// Coordinate sources (verified):
+//   boac_plaza_letters      -> Boac Town Plaza center (13.4478121, 121.8401211) [Google Maps / OSM way 199417665]
+//   boac_plaza_heritage_v2  -> Casa Real heritage building (13.4478913, 121.8397693) [Google Maps]
+//   boac_chess_center       -> Boac Town Plaza center (no distinct OSM feature found for a chess center; small offset applied to avoid overlap)
+//   boac_apcargo_building   -> AP Cargo Boac Branch (13.448051, 121.8407322) [Google Maps]
 (async function () {
+  const PLAZA = { lat: 13.4478121, lon: 121.8401211 };
   const MODELS = [
-    { path: '/models/boac_plaza_letters.glb', name: 'boac_plaza_letters', offset: { x: 0, z: 0 } },
-    { path: '/models/boac_plaza_heritage_v2.glb', name: 'boac_plaza_heritage_v2', offset: { x: 0, z: 6 } },
-    { path: '/models/boac_chess_center.glb', name: 'boac_chess_center', offset: { x: -3, z: 3 } },
-    { path: '/models/boac_apcargo_building.glb', name: 'boac_apcargo_building', offset: { x: 3, z: 3 } }
+    { path: '/models/boac_plaza_letters.glb', name: 'boac_plaza_letters', coord: { lat: 13.4478121, lon: 121.8401211 } },
+    { path: '/models/boac_plaza_heritage_v2.glb', name: 'boac_plaza_heritage_v2', coord: { lat: 13.4478913, lon: 121.8397693 } },
+    { path: '/models/boac_chess_center.glb', name: 'boac_chess_center', coord: { lat: 13.4478121, lon: 121.8401211 }, offset: { x: -3, z: 3 } },
+    { path: '/models/boac_apcargo_building.glb', name: 'boac_apcargo_building', coord: { lat: 13.448051, lon: 121.8407322 } }
   ];
   const SCALE = 0.5;
-  const LAT = 13.4483;
-  const LON = 121.8418;
+  const ROTATION_Y = Math.PI;
 
   // Wait for game scene and world
   let attempts = 0;
@@ -26,11 +32,6 @@
 
   const scene = window.__gameScene;
   const world = window.__gameWorld;
-  const basePos = world.fromLatLon(LAT, LON, 0);
-  if (!basePos) {
-    console.error('Boac Plaza: basePos is null');
-    return;
-  }
 
   // Load GLTFLoader
   const { GLTFLoader } = await import('https://esm.sh/three@0.187.0/examples/jsm/loaders/GLTFLoader.js');
@@ -46,14 +47,21 @@
       );
       const model = gltf.scene;
       model.name = m.name;
+      const basePos = world.fromLatLon(m.coord.lat, m.coord.lon, 0);
+      if (!basePos) {
+        console.error('Boac Plaza: basePos is null for', m.name);
+        continue;
+      }
       const pos = basePos.clone();
-      pos.x += m.offset.x;
-      pos.z += m.offset.z;
+      if (m.offset) {
+        pos.x += m.offset.x;
+        pos.z += m.offset.z;
+      }
       model.position.copy(pos);
-      model.rotation.y = Math.PI;
+      model.rotation.y = ROTATION_Y;
       model.scale.set(SCALE, SCALE, SCALE);
-      cached.push({ model, offset: m.offset });
-      console.log('Boac Plaza: loaded', m.name);
+      cached.push({ model, coord: m.coord, offset: m.offset || { x: 0, z: 0 } });
+      console.log('Boac Plaza: loaded', m.name, 'at', m.coord.lat, m.coord.lon);
     } catch (e) {
       console.error('Boac Plaza: failed to load', m.path, e);
     }
@@ -61,15 +69,18 @@
 
   // Function to keep models in scene (handles tile reloads)
   function ensureInScene() {
-    if (!scene || !basePos) return;
+    if (!scene) return;
     for (const entry of cached) {
       const model = entry.model;
-      if (!model || scene.children.includes(model)) continue;
+      if (!model) continue;
+      if (scene.children.includes(model)) continue;
+      const basePos = world.fromLatLon(entry.coord.lat, entry.coord.lon, 0);
+      if (!basePos) continue;
       const pos = basePos.clone();
       pos.x += entry.offset.x;
       pos.z += entry.offset.z;
       model.position.copy(pos);
-      model.rotation.y = Math.PI;
+      model.rotation.y = ROTATION_Y;
       model.scale.set(SCALE, SCALE, SCALE);
       scene.add(model);
     }
