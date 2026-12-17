@@ -1,17 +1,18 @@
-// Boac Plaza GLB overlay - loads 4 models into game scene
+// Boac Plaza GLB overlay - loads 5 models into game scene
 // Positions use REAL coordinates (lat/lon) converted via world.fromLatLon.
 // Coordinate sources (verified):
 //   boac_plaza_letters      -> Boac Town Plaza center (13.4478121, 121.8401211) [Google Maps / OSM way 199417665]
 //   boac_plaza_heritage_v2  -> Casa Real heritage building (13.4478913, 121.8397693) [Google Maps]
 //   boac_chess_center       -> Boac Town Plaza center (no distinct OSM feature found for a chess center; small offset applied to avoid overlap)
 //   boac_apcargo_building   -> AP Cargo Boac Branch (13.448051, 121.8407322) [Google Maps]
+//   boac_rejanos_bakery     -> Rejano's Bakery at Boac Hotel G/F (13.4484991, 121.8406555) [Google Maps]
 (async function () {
-  const PLAZA = { lat: 13.4478121, lon: 121.8401211 };
   const MODELS = [
     { path: '/models/boac_plaza_letters.glb', name: 'boac_plaza_letters', coord: { lat: 13.4478121, lon: 121.8401211 } },
     { path: '/models/boac_plaza_heritage_v2.glb', name: 'boac_plaza_heritage_v2', coord: { lat: 13.4478913, lon: 121.8397693 } },
     { path: '/models/boac_chess_center.glb', name: 'boac_chess_center', coord: { lat: 13.4478121, lon: 121.8401211 }, offset: { x: -3, z: 3 } },
-    { path: '/models/boac_apcargo_building.glb', name: 'boac_apcargo_building', coord: { lat: 13.448051, lon: 121.8407322 } }
+    { path: '/models/boac_apcargo_building.glb', name: 'boac_apcargo_building', coord: { lat: 13.448051, lon: 121.8407322 } },
+    { path: '/models/boac_rejanos_bakery.glb', name: 'boac_rejanos_bakery', coord: { lat: 13.4484991, lon: 121.8406555 } }
   ];
   const SCALE = 0.5;
   const ROTATION_Y = Math.PI;
