@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+	<meta name="theme-color" content="#0b0e12" />
+	<meta name="description" content="Drive, ride and walk through real Philippine cities in 3D: OpenStreetMap buildings, traffic and townsfolk." />
+	<!-- link previews (Facebook, Messenger, X): a wide 1200 × 630 card, so nothing crops the logo -->
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="PHdesk Auto" />
+	<meta property="og:title" content="PHdesk Auto – drive real Philippine cities" />
+	<meta property="og:description" content="Drive, ride and walk through real Philippine cities in 3D: tricycles, jeepneys, traffic and townsfolk. Free in your browser." />
+	<meta property="og:url" content="https://m-drive-ph.vercel.app/" />
+	<meta property="og:image" content="https://m-drive-ph.vercel.app/og-image.jpg" />
+	<meta property="og:image:secure_url" content="https://m-drive-ph.vercel.app/og-image.jpg" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="PHdesk Auto: Joshua on his tricycle, a jeepney and the streets of the Philippines at sunset" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="PHdesk Auto – drive real Philippine cities" />
+	<meta name="twitter:image" content="https://m-drive-ph.vercel.app/og-image.jpg" />
+	<!-- installable app (PWA): home screen icon, full screen, landscape -->
+	<link rel="manifest" href="./manifest.webmanifest" />
+	<meta name="mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+	<meta name="apple-mobile-web-app-title" content="PHdesk Auto" />
+	<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+	<link rel="icon" type="image/png" sizes="48x48" href="./icons/favicon-48.png" />
+	<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+	<title>PHdesk Auto – drive real Philippine cities</title>
+  <script type="module" crossorigin src="./assets/index-B0_Hr4PY.js"></script>
+  <script type="module" src="./boac-plaza-overlay.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BnFPqLgC.css">
+</head>
+<body>
+	<div id="app"></div>
+
+	<div id="hud" hidden>
+		<!-- Menu (or Esc): the pause menu below -->
+		<div id="topbar">
+			<button type="button" id="menu-btn" aria-haspopup="dialog" aria-controls="pause"><i data-icon="list"></i><span>Menu</span></button>
+			<!-- online, with others on: the players and the chat (Y, Tab) -->
+			<button type="button" id="chat-btn" aria-controls="social" title="Players online and chat (Y)" hidden><i data-icon="chat"></i><span>Chat</span></button>
+		</div>
+
+		<div id="location">
+			<div id="place">—</div>
+			<div id="coords"></div>
+			<div id="objective" hidden></div><!-- phones: where to go (the fare, the waypoint), in place of the coordinates -->
+			<div id="online-line" title="Players online and chat (Tab)" hidden><span class="online-dot"></span><span id="online-text"></span></div>
+		</div>
+
+		<!-- online: what the others say, a line each for a while; the panel has it all, and everyone online -->
+		<div id="chat-feed" aria-live="polite"></div>
+		<div id="social" role="dialog" aria-label="Players online and chat" hidden>
+			<div class="social-head">
+				<h2><i data-icon="players"></i><span id="social-count">Online</span></h2>
+				<button type="button" id="social-close" class="help-close" title="Close (Esc)" aria-label="Close" tabindex="-1"><i data-icon="close"></i></button>
+			</div>
+			<div id="social-players"></div>
+			<div id="social-log"><div class="social-empty">Messages are gone after a minute: nothing is kept.</div></div>
+			<form id="chat-form" autocomplete="off">
+				<button type="button" id="chat-to" tabindex="-1">Everyone</button>
+				<input id="chat-input" maxlength="100" enterkeyhint="send" autocomplete="off" spellcheck="false" placeholder="Say something to everyone…" aria-label="Message" />
+				<button type="submit" id="chat-send" title="Send (Enter)" aria-label="Send" tabindex="-1"><i data-icon="send"></i></button>
+			</form>
+		</div>
+
+		<div id="minimap"></div>
+
+		<div id="speedo">
+			<div id="speed">0</div>
+			<div class="unit">km/h</div>
+			<div id="gear">N</div>
+			<div id="flags"></div>
+		</div>
+
+		<!-- Menu > Help (or H): the camera, back on the road and the sound, then the keys -->
+		<div id="help" hidden>
+			<div class="help-head">
+				<h2>Help</h2>
+				<button type="button" id="help-close" class="help-close" title="Close (H)" aria-label="Close the help" tabindex="-1"><i data-icon="close"></i></button>
+			</div>
+			<div class="help-tools">
+				<button type="button" id="view-camera" title="Change the view (C)" tabindex="-1"><i data-icon="camera"></i><span>Camera View</span><kbd>C</kbd></button>
+				<button type="button" id="view-road" title="Back on the road (R)" tabindex="-1"><i data-icon="reset"></i><span>Road</span><kbd>R</kbd></button>
+				<button type="button" id="view-sound" title="Sound on / off (M)" tabindex="-1"><i id="view-sound-icon" data-icon="sound-on"></i><span>Sound</span><kbd>M</kbd></button>
+			</div>
+			<div class="help-keys key-only">
+				<b>F / E / Enter</b> get in / out (stopped traffic too: carjack)<br />
+				<b>W / ↑</b> gas &nbsp; <b>S / ↓</b> brake · reverse<br />
+				<b>A D / ← →</b> steer &nbsp; <b>Space</b> handbrake (drift)<br />
+				on foot: <b>W A S D</b> walk the camera's way &nbsp; <b>Space</b> run &nbsp; <b>Shift</b> jump<br />
+				on foot: <b>Click</b> / <b>J</b> punch &nbsp; <b>Right-click</b> / <b>K</b> kick (stomp on someone down)<br />
+				guns (walk over one on the pavement): <b>Click</b> / <b>J</b> fire &nbsp; hold <b>right mouse</b> aim &nbsp; <b>X</b> reload &nbsp; <b>Q</b> next weapon<br />
+				<b>Shift</b> boost &nbsp; <b>B</b> horn (busina) &nbsp; <b>C</b> change the view &nbsp; <b>R</b> reset to road<br />
+				<b>M</b> mute &nbsp; <b>H</b> show / hide this help &nbsp; <b>F2</b> screenshot &nbsp; click the view: the camera follows the mouse (Esc frees it)<br />
+				<b>N</b> / click the minimap: the big map (click a place for a waypoint) · gamepad supported<br />
+				online: <b>Y</b> chat &nbsp; <b>Tab</b> the players online (message one alone, a waypoint to them, mute)
+			</div>
+		</div>
+
+		<!-- not on screen: only stamped on screenshots (Game #saveScreenshot) -->
+		<img id="watermark" src="./brand/phdesk-logo-white.png" alt="" draggable="false" hidden />
+
+		<!-- GTA-style corner (as in San Andreas): what he fights with, the time over the vehicle's
+		     condition (and his breath under water), his health in red across both, then his money
+		     (fares out, money picked up in) and the wanted stars -->
+		<div id="status">
+			<div id="status-weapon" title="Fists"><img src="./hud/fist.webp" alt="Fists" width="78" height="78" draggable="false"></div>
+			<div class="status-side">
+				<div id="status-time">00:00</div>
+				<div id="vehicle-health" class="status-bar" title="Vehicle" hidden><div id="vehicle-health-bar"></div></div>
+				<div id="breath" class="status-bar" title="Breath" hidden><div id="breath-bar"></div></div>
+			</div>
+			<div id="health" class="status-bar" title="Health"><div id="health-bar"></div></div>
+			<div id="money" title="Your money"><span id="money-value">₱00000000</span><span id="money-delta" hidden></span></div>
+			<div id="status-stars" title="Wanted level"><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i></div>
+		</div>
+
+		<!-- with a gun on foot: where the shot goes (aiming: the middle of the screen) -->
+		<div id="crosshair" hidden><i></i><i></i><i></i><i></i></div>
+		<div id="scope" hidden></div>
+
+		<!-- desktop: full screen (camera, road and sound are in Menu > Help) -->
+		<div id="view-tools">
+			<button type="button" id="view-fullscreen" title="Full screen" aria-label="Full screen" tabindex="-1"><i data-icon="fullscreen"></i></button>
+		</div>
+
+		<div id="death" hidden>
+			<div id="death-title">YOU&rsquo;RE DEAD</div>
+			<div id="death-sub"></div>
+		</div>
+		<div id="smoke-veil" aria-hidden="true"></div>
+		<div id="match" hidden>
+			<div class="match-bar">
+				<span id="match-code" title="Give this code to those you want in the match"></span>
+				<span id="match-teams"><b class="red"></b> – <b class="blue"></b></span>
+				<span id="match-clock"></span>
+				<span id="match-me"></span>
+			</div>
+			<div id="match-wave"></div>
+			<ol id="match-feed" aria-live="polite"></ol>
+			<div id="match-board" hidden>
+				<h2 id="match-board-title">Scores</h2>
+				<table>
+					<thead><tr><th>#</th><th>Kills</th><th>Deaths</th></tr></thead>
+					<tbody id="match-rows"></tbody>
+				</table>
+				<button type="button" id="match-again" class="title-btn primary" hidden>Back to title</button>
+			</div>
+		</div>
+		<div id="ad" hidden role="dialog" aria-label="Advertisement">
+			<div id="ad-box">
+				<div id="ad-head"><span id="ad-badge">Ad</span><span id="ad-sponsor"></span><span id="ad-title"></span></div>
+				<div id="ad-video"></div>
+				<div id="ad-foot">
+					<a id="ad-link" target="_blank" rel="noopener">Watch on YouTube</a>
+					<button id="ad-skip" type="button" disabled>Skip ad</button>
+				</div>
+			</div>
+		</div>
+		<div id="flash"></div>
+		<div id="toast" hidden></div>
+		<div id="prompt" hidden></div>
+		<div id="ride-stops" hidden>
+			<div class="stops-title">“Saan po kayo?” – choose your stop</div>
+			<div id="ride-stops-list"></div>
+		</div>
+		<div id="ride-actions" hidden>
+			<button type="button" id="ride-pay" tabindex="-1" hidden><span>Bayad po</span><kbd>G</kbd></button>
+			<button type="button" id="ride-stand" tabindex="-1" hidden><span>Stand up</span><kbd>Shift</kbd></button>
+			<button type="button" id="ride-off" tabindex="-1" hidden><span>Para po</span><kbd>F</kbd></button>
+			<button type="button" id="pick-up" tabindex="-1" hidden><span>Pick up</span><kbd>G</kbd></button>
+		</div>
+		<!-- on a tricycle or a two-wheeler: take fares (T). Small and at the side, out of the way -->
+		<button type="button" id="duty" tabindex="-1" title="Mamasada – take fares (T)" hidden><span>Mamasada</span><kbd>T</kbd></button>
+		<div id="attribution"></div>
+
+		<!-- phones and tablets: left thumb steers / walks, right thumb the pedals, gear and buttons (keys in data-key) -->
+		<div id="touch" hidden>
+			<div id="stick" aria-label="Steer and walk"><div id="stick-base">
+				<svg class="t-wheel" id="touch-wheel" viewBox="-50 -50 100 100" aria-hidden="true">
+					<circle r="40" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="9" />
+					<path d="M -36 6 L -12 3 M 36 6 L 12 3 M 0 13 L 0 36" stroke="rgba(255,255,255,0.78)" stroke-width="8" stroke-linecap="round" fill="none" />
+					<circle r="13" fill="rgba(20,24,30,0.9)" stroke="rgba(255,255,255,0.88)" stroke-width="3" />
+					<rect x="-4" y="-49" width="8" height="10" rx="2" fill="#ffb300" />
+				</svg>
+				<div id="stick-knob"></div>
+			</div></div>
+			<!-- driving: a gear lever and the pedals, like a real car (only while in a vehicle) -->
+			<div id="touch-drive">
+				<button type="button" class="t-gear" id="touch-gear" tabindex="-1" aria-label="Gear: drive (tap for reverse)"><i></i><b class="g-d">D</b><b class="g-r">R</b></button>
+				<button type="button" class="t-pedal t-brake" data-key="TouchBrake" tabindex="-1"><span>BRAKE</span></button>
+				<button type="button" class="t-pedal t-gas" data-key="TouchGas" tabindex="-1"><span>GAS</span></button>
+			</div>
+			<div id="touch-actions">
+				<button type="button" class="t-btn t-enter" id="touch-enter" data-key="KeyF" tabindex="-1"><i data-icon="car"></i><span>ENTER</span></button>
+				<button type="button" class="t-btn t-drive" data-key="KeyB" tabindex="-1"><i data-icon="horn"></i><span>HORN</span></button>
+				<button type="button" class="t-btn t-foot" id="touch-attack" data-key="KeyJ" tabindex="-1"><i data-icon="punch"></i><span>PUNCH</span></button>
+				<button type="button" class="t-btn t-foot" data-key="KeyK" tabindex="-1"><i data-icon="kick"></i><span>KICK</span></button>
+				<button type="button" class="t-btn" id="touch-jump" data-key="ShiftLeft" tabindex="-1"><i data-icon="jump"></i><span>JUMP</span></button>
+				<button type="button" class="t-btn t-wide" id="touch-run" data-key="Space" tabindex="-1"><i data-icon="run"></i><span>RUN</span></button>
+			</div>
+			<div id="touch-tools">
+				<button type="button" id="touch-fullscreen" title="Full screen" aria-label="Full screen" tabindex="-1"><i data-icon="fullscreen"></i></button>
+				<button type="button" id="touch-install" title="Install the app" aria-label="Install the app" tabindex="-1" hidden><i data-icon="install"></i></button>
+			</div>
+		</div>
+	</div>
+
+	<!-- on a phone held upright during play (iOS cannot lock the rotation in a browser) -->
+	<div id="rotate" aria-live="polite">
+		<div class="rotate-phone"></div>
+		<b>Rotate your phone</b>
+		<span>PHdesk Auto plays in landscape.</span>
+	</div>
+
+	<!-- install the app (PWA): offered each time MapDrive is opened in a mobile browser -->
+	<div id="install" hidden role="dialog" aria-labelledby="install-title">
+		<div class="install-card">
+			<img class="install-icon" src="./icons/icon-192.png" alt="" width="64" height="64" />
+			<div class="install-text">
+				<b id="install-title">Install PHdesk Auto</b>
+				<p id="install-sub"></p>
+				<ol id="install-steps" hidden></ol>
+			</div>
+			<div class="install-actions">
+				<button type="button" id="install-later">Later</button>
+				<button type="button" id="install-yes" class="primary">Install</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- loading, GTA style: the key art's panels pan by, a tip bottom left, progress bottom right -->
+	<div id="loading" hidden>
+		<!-- two layers that cross-fade; the logo fills the art's empty middle panel, as on the title -->
+		<div class="ld-shot"><img src="./intro/keyart.jpg" alt="" draggable="false" /><div class="pa-logo" aria-hidden="true"><img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" /><div class="pa-auto">Auto</div></div></div>
+		<div class="ld-shot"><img src="./intro/keyart.jpg" alt="" draggable="false" /><div class="pa-logo" aria-hidden="true"><img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" /><div class="pa-auto">Auto</div></div></div>
+		<div class="ld-shade"></div>
+		<div class="ld-logo" aria-hidden="true"><img src="./brand/phdesk-logo-white.png" alt="" draggable="false" /><b>Auto</b></div>
+		<div class="ld-tip"><b>Tip</b><span id="loading-tip"></span></div>
+		<div class="ld-status">
+			<div class="ld-status-text">
+				<div id="loading-title">Loading 3D city…</div>
+				<div id="loading-sub"></div>
+				<div class="bar"><div id="loading-bar"></div></div>
+			</div>
+			<i class="ld-spin" aria-hidden="true"></i>
+		</div>
+	</div>
+
+	<!-- opening on the game: letterbox bars that open up, and the place name -->
+	<div id="cine" hidden>
+		<div class="cine-bar top"></div>
+		<div class="cine-bar bottom"></div>
+		<div class="area-card"><span id="area-sub"></span><b id="area-name"></b></div>
+	</div>
+
+	<!-- the pause menu (Menu or Esc in the game), a game's menu: the key art (ChatGPT, from the PHdesk
+	     brand characters) fills the screen; a dark panel on the left holds the logo and the choices -->
+	<div id="pause" hidden role="dialog" aria-modal="true" aria-label="Paused">
+		<img id="pause-art" src="./intro/menu.jpg" alt="" draggable="false" />
+		<aside class="pause-panel">
+			<div class="pa-logo" role="img" aria-label="PHdesk Auto">
+				<img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" />
+				<div class="pa-auto">Auto</div>
+			</div>
+			<div class="pause-paused">Paused</div>
+			<nav class="pause-menu" aria-label="Pause menu">
+				<button type="button" class="pause-btn" data-action="resume">Resume</button>
+				<button type="button" class="pause-btn" data-action="map">Map</button>
+				<button type="button" class="pause-btn" data-action="settings">Settings</button>
+				<button type="button" class="pause-btn" data-action="cheats">Cheats</button>
+				<button type="button" class="pause-btn" data-action="help">Help</button>
+				<button type="button" class="pause-btn" data-action="leave" hidden>Leave match</button>
+				<button type="button" class="pause-btn" data-action="exit">Exit game</button>
+			</nav>
+			<div class="pause-tabs">
+				<div class="pause-tab"><span>Money</span><b id="pause-money">₱0</b></div>
+				<div class="pause-tab"><span>Place</span><b id="pause-place">—</b></div>
+			</div>
+			<div class="pause-hint"><span class="key-only"><b>&uarr; &darr;</b> choose &nbsp; <b>Enter</b> select &nbsp; <b>Esc</b> resume</span><span class="touch-only">Tap to choose</span></div>
+		</aside>
+	</div>
+
+	<!-- the big map (N, the minimap, or Map in the pause menu): click a place for a waypoint -->
+	<div id="bigmap" hidden role="dialog" aria-modal="true" aria-labelledby="bigmap-title">
+		<div class="bigmap-card">
+			<header class="bigmap-head">
+				<h2 id="bigmap-title">Map</h2>
+				<span id="bigmap-place" class="bigmap-place"></span>
+				<!-- the start town and barangay (once Settings' "Start in"): Go takes him there now, and the next game starts there -->
+				<form id="bigmap-start" class="bigmap-start" title="Go takes you there now, and the next game starts there too">
+					<span class="bigmap-start-label"><i data-icon="city"></i><span>Start in</span></span>
+					<select id="bigmap-city" aria-label="Start in: city, municipality or other place"></select>
+					<select id="bigmap-barangay" aria-label="Barangay"></select>
+					<button type="submit" id="bigmap-go">Go</button>
+				</form>
+				<button type="button" id="bigmap-close" class="help-close" aria-label="Close the map" title="Close (N / Esc)"><i data-icon="close"></i></button>
+			</header>
+			<div class="bigmap-body">
+				<div id="bigmap-map"></div>
+				<div class="bigmap-legend" aria-hidden="true">
+					<span><i class="lg-you"></i>You</span>
+					<span><i class="lg-fare"></i>Pick-up</span>
+					<span><i class="lg-drop"></i>Drop-off</span>
+					<span id="bigmap-lg-end" hidden><i class="lg-end"></i>End of route</span>
+					<span><i class="lg-way"></i>Waypoint</span>
+				</div>
+				<button type="button" id="bigmap-me" class="bigmap-me" title="Back to you" aria-label="Back to you"><i data-icon="locate"></i></button>
+				<div id="bigmap-pin" class="bigmap-pin" hidden>
+					<span><b id="bigmap-pin-title">Waypoint</b> <span id="bigmap-pin-dist"></span></span>
+					<button type="button" id="bigmap-teleport">Teleport here</button>
+					<button type="button" id="bigmap-clear">Remove</button>
+				</div>
+				<div id="bigmap-hint"><span class="key-only">Click – waypoint · Scroll – zoom · N / Esc – close</span><span class="touch-only">Tap – waypoint · Pinch – zoom</span></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- the opening screen: key art (ChatGPT, from the PHdesk brand characters) + the PHdesk Auto logo -->
+	<!-- Exit game where the page may not close itself (a browser tab, some phones): a goodbye -->
+	<div id="bye" role="dialog" aria-labelledby="bye-title" hidden>
+		<div class="bye-card">
+			<h2 id="bye-title">Thanks for playing!</h2>
+			<p>Your money is saved. You can close the game now<span class="touch-only"> (swipe the app away, or press Back)</span>.</p>
+			<button type="button" id="bye-again" class="title-btn primary">Play again</button>
+		</div>
+	</div>
+
+	<div id="title" hidden>
+		<img id="title-art" src="./intro/keyart.jpg" alt="" draggable="false" />
+		<div class="title-shade"></div>
+		<div class="title-flash"></div>
+		<button type="button" id="title-sound" class="title-sound" aria-label="Music: tap to turn on"><i data-icon="sound-off"></i></button>
+		<div class="pa-logo" role="img" aria-label="PHdesk Auto">
+			<img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" />
+			<div class="pa-auto">Auto</div>
+			<div class="pa-tag">Marinduque &middot; Real streets</div>
+		</div>
+		<nav class="title-menu" aria-label="Main menu">
+			<button type="button" id="title-play" class="title-btn primary">Play</button>
+			<button type="button" id="title-deathmatch" class="title-btn">Deathmatch</button>
+			<button type="button" id="title-settings" class="title-btn">Settings</button>
+		</nav>
+		<div class="title-hint"><span class="key-only">Press <b>Enter</b> to play</span><span class="touch-only">Tap <b>Play</b></span></div>
+	</div>
+
+	<div id="setup" hidden>
+		<form id="setup-form" class="card">
+			<div class="card-head">
+				<h1>Settings</h1>
+				<button type="button" id="setup-close" class="card-close" aria-label="Close settings"><i data-icon="close"></i></button>
+			</div>
+			<p class="lead">Drive a car through real cities: free <b>OpenStreetMap</b> 3D buildings, or <b>Google Photorealistic 3D Tiles</b> with a key.</p>
+
+			<fieldset class="providers">
+				<label class="p-osm"><input type="radio" name="provider" value="osm" /><i data-icon="map"></i><b>OpenStreetMap</b><small>Free · No key</small></label>
+				<label class="p-ion"><input type="radio" name="provider" value="ion" /><i data-icon="cube"></i><b>Cesium ion</b><small>Free token</small></label>
+				<label class="p-google"><input type="radio" name="provider" value="google" /><i data-icon="globe"></i><b>Google</b><small>API key</small></label>
+			</fieldset>
+
+			<p class="field note" data-provider="osm">
+				<small>No sign-up needed. Buildings come from OpenStreetMap with their real mapped heights. They're plain shaded blocks, not photos. Big cities (Makati, BGC, New York, Tokyo) have the most detail. Areas with little mapping look mostly flat.</small>
+			</p>
+
+			<label class="field" data-provider="google">
+				<span><i data-icon="key"></i>Google Maps Platform API key <small>(Map Tiles API enabled)</small></span>
+				<input id="google-key" data-setting="googleKey" type="password" placeholder="AIza…" spellcheck="false" />
+				<small><a href="https://developers.google.com/maps/documentation/tile/get-api-key" target="_blank" rel="noopener">How to get a key</a> · needs a billing account, has a monthly free tier</small>
+			</label>
+
+			<label class="field" data-provider="ion">
+				<span><i data-icon="key"></i>Cesium ion access token</span>
+				<input id="ion-token" data-setting="ionToken" type="password" placeholder="eyJhbGciOi…" spellcheck="false" />
+				<small><a href="https://ion.cesium.com/signup" target="_blank" rel="noopener">Free account</a> · add “Google Photorealistic 3D Tiles” from the Asset Depot</small>
+			</label>
+
+			<div class="row" id="online-fields">
+				<label class="field">
+					<span><i data-icon="user"></i>Your name <small>(other players see it)</small></span>
+					<input id="player-name" data-setting="name" type="text" maxlength="16" placeholder="e.g. Juan" autocomplete="nickname" spellcheck="false" />
+				</label>
+				<label class="field">
+					<span><i data-icon="players"></i>Online</span>
+					<select id="online" data-setting="online">
+						<option value="on">On: meet players</option>
+						<option value="off">Off: play alone</option>
+					</select>
+				</label>
+			</div>
+
+			<label class="field">
+				<span><i data-icon="settings"></i>Quality <small>(laggy? lower it)</small></span>
+				<select id="quality" data-setting="graphics">
+					<option value="low">Low – fast (buildings to 1 km)</option>
+					<option value="medium">Medium (to 1.5 km)</option>
+					<option value="high">High – heavy (to 2 km)</option>
+				</select>
+			</label>
+
+			<p class="field note"><small><i data-icon="pin"></i> Where you start is chosen in the game: <b>Menu → Map</b>, <b>Start in</b>.</small></p>
+
+			<p id="setup-error" hidden></p>
+
+			<button type="submit" class="primary save-play"><span>Save &amp; play</span><i data-icon="play"></i></button>
+			<p class="fine"><i data-icon="info"></i> Keys are kept only in this browser (localStorage). Restrict your key to your domain in the console.</p>
+		</form>
+	</div>
+
+	<!-- Menu > Cheats, over the pause menu: a code box in the Settings' look -->
+	<div id="cheats" hidden role="dialog" aria-modal="true" aria-labelledby="cheats-title">
+		<form id="cheats-form" class="card" autocomplete="off" novalidate>
+			<div class="card-head">
+				<h1 id="cheats-title">Cheats</h1>
+				<button type="button" id="cheats-close" class="card-close" aria-label="Back to the menu"><i data-icon="close"></i></button>
+			</div>
+			<p class="lead">Type a code and press <b>Apply</b>. Typed again, a code turns off what it turned on.</p>
+			<div class="field cheat-field">
+				<span><i data-icon="key"></i>Cheat code</span>
+				<div class="cheat-row">
+					<input id="cheat-input" type="text" placeholder="Type a code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" enterkeyhint="done" />
+					<button type="submit" id="cheat-apply">Apply</button>
+				</div>
+				<small id="cheat-status" aria-live="polite"></small>
+			</div>
+			<button type="button" id="cheats-resume" class="primary save-play"><span>Resume</span><i data-icon="play"></i></button>
+		</form>
+	</div>
+
+	<!-- before the first game: the name other players will know him by -->
+	<div id="deathmatch" hidden>
+		<div class="card">
+			<div class="card-head">
+				<h1>Deathmatch</h1>
+				<button type="button" id="dm-close" class="card-close" aria-label="Back"><i data-icon="close"></i></button>
+			</div>
+			<div class="dm-tabs" role="tablist">
+				<button type="button" class="dm-tab active" data-tab="create" role="tab">Create</button>
+				<button type="button" class="dm-tab" data-tab="join" role="tab">Join</button>
+			</div>
+			<div class="dm-pane" data-pane="create">
+				<p class="lead">Pick the place to fight in (it is fenced round) and how big the teams are: red against blue, 5v5 at most. Only those you give the room code to can join.</p>
+				<div id="dm-maps" class="dm-maps" role="radiogroup" aria-label="Map"></div>
+				<figure id="dm-banner" class="dm-banner">
+					<img id="dm-banner-img" alt="" draggable="false" />
+					<span class="dm-banner-mark" aria-hidden="true">?</span>
+					<figcaption><b id="dm-banner-name"></b><small id="dm-banner-about"></small></figcaption>
+				</figure>
+				<div class="dm-row">
+					<label class="field">
+						<span>Teams</span>
+						<select id="dm-size"></select>
+					</label>
+					<label class="field">
+						<span>Match time</span>
+						<select id="dm-minutes"></select>
+					</label>
+				</div>
+				<button type="button" id="dm-create" class="primary"><span>Create room</span></button>
+				<div id="dm-made" class="dm-made" hidden>
+					<div class="dm-code-row"><span>Room code</span><b id="dm-code"></b><button type="button" id="dm-copy" class="dm-copy">Copy</button></div>
+					<p class="dm-pick">Pick your team and go in. The others can join once you're in.</p>
+					<div class="dm-sides dm-start">
+						<button type="button" class="dm-side" data-side="a" data-start>Start on Red</button>
+						<button type="button" class="dm-side" data-side="b" data-start>Start on Blue</button>
+					</div>
+				</div>
+			</div>
+			<div class="dm-pane" data-pane="join" hidden>
+				<p class="lead">Type the room code that the one who made the room gave you.</p>
+				<label class="field">
+					<span>Room code</span>
+					<input id="dm-join-code" type="text" maxlength="7" placeholder="e.g. K7P2Q" autocomplete="off" spellcheck="false" enterkeyhint="go" />
+				</label>
+				<button type="button" id="dm-join" class="primary save-play"><span>Join</span><i data-icon="play"></i></button>
+				<div id="dm-sides" class="dm-sides" hidden>
+					<button type="button" class="dm-side" data-side="a"></button>
+					<button type="button" class="dm-side" data-side="b"></button>
+				</div>
+			</div>
+			<p id="dm-status" class="dm-status" hidden></p>
+			<p class="fine"><i data-icon="info"></i> Everyone starts bare-handed: pick up the supplies that drop in waves (guns, fire and smoke grenades, first-aid kits). No cheats.</p>
+		</div>
+	</div>
+
+	<div id="name-prompt" hidden>
+		<form id="name-form" class="card" autocomplete="off" novalidate>
+			<div class="card-head">
+				<h1>Your name</h1>
+				<button type="button" id="name-close" class="card-close" aria-label="Back"><i data-icon="close"></i></button>
+			</div>
+			<p class="lead">Other players see it over your head when you meet in the streets.</p>
+			<label class="field">
+				<span><i data-icon="user"></i>Name</span>
+				<input id="name-input" type="text" maxlength="16" placeholder="e.g. Juan" autocomplete="off" spellcheck="false" enterkeyhint="go" />
+			</label>
+			<p id="name-error" hidden>Type a name first.</p>
+			<button type="submit" class="primary save-play"><span>Play</span><i data-icon="play"></i></button>
+			<p class="fine"><i data-icon="info"></i> You can change it later in Settings.</p>
+		</form>
+	</div>
+
+	<!-- before a game starts: pick the character to play as -->
+	<div id="character-pick" hidden role="dialog" aria-labelledby="character-pick-title">
+		<div class="card character-card">
+			<div class="card-head">
+				<h1 id="character-pick-title">Choose your character</h1>
+				<button type="button" id="character-close" class="card-close" aria-label="Back"><i data-icon="close"></i></button>
+			</div>
+			<p class="lead">Who are you driving around town today?</p>
+			<div id="character-list"></div>
+			<button type="submit" id="character-play" class="primary save-play"><span>Play</span><i data-icon="play"></i></button>
+		</div>
+	</div>
+
+</body>
+</html>
