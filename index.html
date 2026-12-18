@@ -11,17 +11,17 @@
 	<meta property="og:title" content="NGANI GAME – MARINDUQUE MAPS SIMULATOR GAME" />
 	<meta property="og:description" content="Drive, ride and walk through real Philippine cities in 3D: tricycles, jeepneys, traffic and townsfolk. Free in your browser." />
 	<meta property="og:url" content="https://m-drive-ph.vercel.app/" />
-	<meta property="og:image" content="https://m-drive-ph.vercel.app/og-image.jpg" />
-	<meta property="og:image:secure_url" content="https://m-drive-ph.vercel.app/og-image.jpg" />
+	<meta property="og:image" content="https://m-drive-ph.vercel.app/og-image.jpg?v=3" />
+	<meta property="og:image:secure_url" content="https://m-drive-ph.vercel.app/og-image.jpg?v=3" />
 	<meta property="og:image:type" content="image/jpeg" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="NGANI GAME: Joshua on his tricycle, a jeepney and the streets of the Philippines at sunset" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="NGANI GAME – MARINDUQUE MAPS SIMULATOR GAME" />
-	<meta name="twitter:image" content="https://m-drive-ph.vercel.app/og-image.jpg" />
+	<meta name="twitter:image" content="https://m-drive-ph.vercel.app/og-image.jpg?v=3" />
 	<!-- installable app (PWA): home screen icon, full screen, landscape -->
-	<link rel="manifest" href="./manifest.webmanifest" />
+	<link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials" />
 	<meta name="mobile-web-app-capable" content="yes" />
 	<meta name="apple-mobile-web-app-capable" content="yes" />
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -30,8 +30,8 @@
 	<link rel="icon" type="image/png" sizes="48x48" href="./icons/favicon-48.png" />
 	<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 	<title>NGANI GAME – MARINDUQUE MAPS SIMULATOR GAME</title>
-  <script type="module" crossorigin src="./assets/index-B0_Hr4PY.js?v=4"></script>
-  <script type="module" src="./boac-plaza-overlay.js"></script>
+  <script type="module" crossorigin src="./assets/index-B0_Hr4PY.js?v=16"></script>
+  <script type="module" src="./boac-plaza-overlay.js?v=4"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BnFPqLgC.css">
 </head>
 <body>
@@ -237,8 +237,8 @@
 	<!-- loading, GTA style: the key art's panels pan by, a tip bottom left, progress bottom right -->
 	<div id="loading" hidden>
 		<!-- two layers that cross-fade; the logo fills the art's empty middle panel, as on the title -->
-		<div class="ld-shot"><img src="./intro/keyart.jpg" alt="" draggable="false" /><div class="pa-logo" aria-hidden="true"><img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" /><div class="pa-auto">Auto</div></div></div>
-		<div class="ld-shot"><img src="./intro/keyart.jpg" alt="" draggable="false" /><div class="pa-logo" aria-hidden="true"><img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" /><div class="pa-auto">Auto</div></div></div>
+		<div class="ld-shot"><img src="./intro/keyart.jpg?v=3" alt="" draggable="false" /><div class="pa-logo" aria-hidden="true"><img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" /><div class="pa-auto">Auto</div></div></div>
+		<div class="ld-shot"><img src="./intro/keyart.jpg?v=3" alt="" draggable="false" /><div class="pa-logo" aria-hidden="true"><img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" /><div class="pa-auto">Auto</div></div></div>
 		<div class="ld-shade"></div>
 		<div class="ld-logo" aria-hidden="true"><img src="./brand/phdesk-logo-white.png" alt="" draggable="false" /><b>Auto</b></div>
 		<div class="ld-tip"><b>Tip</b><span id="loading-tip"></span></div>
@@ -261,8 +261,8 @@
 
 	<!-- the pause menu (Menu or Esc in the game), a game's menu: the key art (ChatGPT, from the NGANI GAME
 	     brand characters) fills the screen; a dark panel on the left holds the logo and the choices -->
-	<div id="pause" hidden role="dialog" aria-modal="true" aria-labelledby="paused">
-		<img id="pause-art" src="./intro/menu.jpg" alt="" draggable="false" />
+	<div id="pause" hidden role="dialog" aria-modal="true" aria-label="Paused">
+		<img id="pause-art" src="./intro/menu.jpg?v=3" alt="" draggable="false" />
 		<aside class="pause-panel">
 			<div class="pa-logo" role="img" aria-label="NGANI GAME">
 				<img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" />
@@ -332,7 +332,7 @@
 	</div>
 
 	<div id="title" hidden>
-		<img id="title-art" src="./intro/keyart.jpg" alt="" draggable="false" />
+		<img id="title-art" src="./intro/keyart.jpg?v=3" alt="" draggable="false" />
 		<div class="title-shade"></div>
 		<div class="title-flash"></div>
 		<button type="button" id="title-sound" class="title-sound" aria-label="Music: tap to turn on"><i data-icon="sound-off"></i></button>
@@ -343,7 +343,6 @@
 		</div>
 		<nav class="title-menu" aria-label="Main menu">
 			<button type="button" id="title-play" class="title-btn primary">Play</button>
-			<button type="button" id="title-deathmatch" class="title-btn">Deathmatch</button>
 			<button type="button" id="title-settings" class="title-btn">Settings</button>
 		</nav>
 		<div class="title-hint"><span class="key-only">Press <b>Enter</b> to play</span><span class="touch-only">Tap <b>Play</b></span></div>
@@ -431,62 +430,6 @@
 		</form>
 	</div>
 
-	<!-- before the first game: the name other players will know him by -->
-	<div id="deathmatch" hidden>
-		<div class="card">
-			<div class="card-head">
-				<h1>Deathmatch</h1>
-				<button type="button" id="dm-close" class="card-close" aria-label="Back"><i data-icon="close"></i></button>
-			</div>
-			<div class="dm-tabs" role="tablist">
-				<button type="button" class="dm-tab active" data-tab="create" role="tab">Create</button>
-				<button type="button" class="dm-tab" data-tab="join" role="tab">Join</button>
-			</div>
-			<div class="dm-pane" data-pane="create">
-				<p class="lead">Pick the place to fight in (it is fenced round) and how big the teams are: red against blue, 5v5 at most. Only those you give the room code to can join.</p>
-				<div id="dm-maps" class="dm-maps" role="radiogroup" aria-label="Map"></div>
-				<figure id="dm-banner" class="dm-banner">
-					<img id="dm-banner-img" alt="" draggable="false" />
-					<span class="dm-banner-mark" aria-hidden="true">?</span>
-					<figcaption><b id="dm-banner-name"></b><small id="dm-banner-about"></small></figcaption>
-				</figure>
-				<div class="dm-row">
-					<label class="field">
-						<span>Teams</span>
-						<select id="dm-size"></select>
-					</label>
-					<label class="field">
-						<span>Match time</span>
-						<select id="dm-minutes"></select>
-					</label>
-				</div>
-				<button type="button" id="dm-create" class="primary"><span>Create room</span></button>
-				<div id="dm-made" class="dm-made" hidden>
-					<div class="dm-code-row"><span>Room code</span><b id="dm-code"></b><button type="button" id="dm-copy" class="dm-copy">Copy</button></div>
-					<p class="dm-pick">Pick your team and go in. The others can join once you're in.</p>
-					<div class="dm-sides dm-start">
-						<button type="button" class="dm-side" data-side="a" data-start>Start on Red</button>
-						<button type="button" class="dm-side" data-side="b" data-start>Start on Blue</button>
-					</div>
-				</div>
-			</div>
-			<div class="dm-pane" data-pane="join" hidden>
-				<p class="lead">Type the room code that the one who made the room gave you.</p>
-				<label class="field">
-					<span>Room code</span>
-					<input id="dm-join-code" type="text" maxlength="7" placeholder="e.g. K7P2Q" autocomplete="off" spellcheck="false" enterkeyhint="go" />
-				</label>
-				<button type="button" id="dm-join" class="primary save-play"><span>Join</span><i data-icon="play"></i></button>
-				<div id="dm-sides" class="dm-sides" hidden>
-					<button type="button" class="dm-side" data-side="a"></button>
-					<button type="button" class="dm-side" data-side="b"></button>
-				</div>
-			</div>
-			<p id="dm-status" class="dm-status" hidden></p>
-			<p class="fine"><i data-icon="info"></i> Everyone starts bare-handed: pick up the supplies that drop in waves (guns, fire and smoke grenades, first-aid kits). No cheats.</p>
-		</div>
-	</div>
-
 	<div id="name-prompt" hidden>
 		<form id="name-form" class="card" autocomplete="off" novalidate>
 			<div class="card-head">
@@ -496,7 +439,7 @@
 			<p class="lead">Other players see it over your head when you meet in the streets.</p>
 			<label class="field">
 				<span><i data-icon="user"></i>Name</span>
-				<input id="name-input" type="text" maxlength="16" placeholder="e.g. Juan" autocomplete="nickname" spellcheck="false" />
+				<input id="name-input" type="text" maxlength="16" placeholder="e.g. Juan" autocomplete="nickname" spellcheck="false" enterkeyhint="go" />
 			</label>
 			<p id="name-error" hidden>Type a name first.</p>
 			<button type="submit" class="primary save-play"><span>Play</span><i data-icon="play"></i></button>
@@ -509,7 +452,7 @@
 		<div class="card character-card">
 			<div class="card-head">
 				<h1 id="character-pick-title">Choose your character</h1>
-				<button type="button" id="character-close" class="card-close" aria-label="Close settings"><i data-icon="close"></i></button>
+				<button type="button" id="character-close" class="card-close" aria-label="Back"><i data-icon="close"></i></button>
 			</div>
 			<p class="lead">Who are you driving around town today?</p>
 			<div id="character-list"></div>

@@ -1,7 +1,7 @@
 {
 	"id": "./",
-	"name": "NGANI THE GAME – MARINDUQUE MAPS SIMULATOR GAME",
-	"short_name": "NGANI THE GAME",
+	"name": "NGANI GAME – MARINDUQUE MAPS SIMULATOR GAME",
+	"short_name": "NGANI GAME",
 	"description": "Drive, ride and walk through real Philippine cities in 3D: OpenStreetMap buildings, traffic and townsfolk.",
 	"start_url": "./",
 	"scope": "./",
