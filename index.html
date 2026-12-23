@@ -11,15 +11,15 @@
 	<meta property="og:title" content="NGANI GAME – MARINDUQUE MAPS SIMULATOR GAME" />
 	<meta property="og:description" content="Drive, ride and walk through real Philippine cities in 3D: tricycles, jeepneys, traffic and townsfolk. Free in your browser." />
 	<meta property="og:url" content="https://m-drive-ph.vercel.app/" />
-	<meta property="og:image" content="https://m-drive-ph.vercel.app/og-image.jpg?v=3" />
-	<meta property="og:image:secure_url" content="https://m-drive-ph.vercel.app/og-image.jpg?v=3" />
+	<meta property="og:image" content="https://m-drive-ph.vercel.app/og-image.jpg" />
+	<meta property="og:image:secure_url" content="https://m-drive-ph.vercel.app/og-image.jpg" />
 	<meta property="og:image:type" content="image/jpeg" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="NGANI GAME: Joshua on his tricycle, a jeepney and the streets of the Philippines at sunset" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="NGANI GAME – MARINDUQUE MAPS SIMULATOR GAME" />
-	<meta name="twitter:image" content="https://m-drive-ph.vercel.app/og-image.jpg?v=3" />
+	<meta name="twitter:image" content="https://m-drive-ph.vercel.app/og-image.jpg" />
 	<!-- installable app (PWA): home screen icon, full screen, landscape -->
 	<link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials" />
 	<meta name="mobile-web-app-capable" content="yes" />
@@ -30,9 +30,8 @@
 	<link rel="icon" type="image/png" sizes="48x48" href="./icons/favicon-48.png" />
 	<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 	<title>NGANI GAME – MARINDUQUE MAPS SIMULATOR GAME</title>
-  <script type="module" crossorigin src="./assets/index-B0_Hr4PY.js?v=16"></script>
-  <script type="module" src="./boac-plaza-overlay.js?v=4"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BnFPqLgC.css">
+  <script type="module" crossorigin src="./assets/index-CiQRCXDg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C7dp0sFJ.css">
 </head>
 <body>
 	<div id="app"></div>
@@ -47,9 +46,8 @@
 
 		<div id="location">
 			<div id="place">—</div>
-			<div id="coords"></div>
-			<div id="objective" hidden></div><!-- phones: where to go (the fare, the waypoint), in place of the coordinates -->
-			<div id="online-line" title="Players online and chat (Tab)" hidden><span class="online-dot"></span><span id="online-text"></span></div>
+			<div id="objective" hidden></div><!-- phones: where to go (the fare, the waypoint), under the place -->
+			<div id="online-line" title="Players online, your ping and frame rate, and chat (Tab)" hidden><span class="online-dot"></span><span id="online-text"></span></div>
 		</div>
 
 		<!-- online: what the others say, a line each for a while; the panel has it all, and everyone online -->
@@ -63,7 +61,7 @@
 			<div id="social-log"><div class="social-empty">Messages are gone after a minute: nothing is kept.</div></div>
 			<form id="chat-form" autocomplete="off">
 				<button type="button" id="chat-to" tabindex="-1">Everyone</button>
-				<input id="chat-input" maxlength="100" enterkeyhint="send" autocomplete="off" spellcheck="false" placeholder="Say something to everyone…" aria-label="Message" />
+				<input id="chat-input" type="text" maxlength="100" enterkeyhint="send" autocomplete="off" spellcheck="false" placeholder="Say something to everyone…" aria-label="Message" />
 				<button type="submit" id="chat-send" title="Send (Enter)" aria-label="Send" tabindex="-1"><i data-icon="send"></i></button>
 			</form>
 		</div>
@@ -89,16 +87,17 @@
 				<button type="button" id="view-sound" title="Sound on / off (M)" tabindex="-1"><i id="view-sound-icon" data-icon="sound-on"></i><span>Sound</span><kbd>M</kbd></button>
 			</div>
 			<div class="help-keys key-only">
-				<b>F / E / Enter</b> get in / out (stopped traffic too: carjack)<br />
-				<b>W / ↑</b> gas &nbsp; <b>S / ↓</b> brake · reverse<br />
-				<b>A D / ← →</b> steer &nbsp; <b>Space</b> handbrake (drift)<br />
-				on foot: <b>W A S D</b> walk the camera's way &nbsp; <b>Space</b> run &nbsp; <b>Shift</b> jump<br />
-				on foot: <b>Click</b> / <b>J</b> punch &nbsp; <b>Right-click</b> / <b>K</b> kick (stomp on someone down)<br />
-				guns (walk over one on the pavement): <b>Click</b> / <b>J</b> fire &nbsp; hold <b>right mouse</b> aim &nbsp; <b>X</b> reload &nbsp; <b>Q</b> next weapon<br />
-				<b>Shift</b> boost &nbsp; <b>B</b> horn (busina) &nbsp; <b>C</b> change the view &nbsp; <b>R</b> reset to road<br />
-				<b>M</b> mute &nbsp; <b>H</b> show / hide this help &nbsp; <b>F2</b> screenshot &nbsp; click the view: the camera follows the mouse (Esc frees it)<br />
-				<b>N</b> / click the minimap: the big map (click a place for a waypoint) · gamepad supported<br />
-				online: <b>Y</b> chat &nbsp; <b>Tab</b> the players online (message one alone, a waypoint to them, mute)
+			<b>F / E / Enter</b> get in / out (stopped traffic too: carjack)<br />
+			<b>W / ↑</b> gas &nbsp; <b>S / ↓</b> brake · reverse<br />
+			<b>A D / ← →</b> steer &nbsp; <b>Space</b> handbrake (drift)<br />
+			on foot: <b>W A S D</b> walk the camera's way &nbsp; <b>Space</b> run &nbsp; <b>Shift</b> jump<br />
+			on foot: <b>Click</b> / <b>J</b> punch &nbsp; <b>Right-click</b> / <b>K</b> kick (stomp on someone down)<br />
+			guns (walk over one on the pavement): <b>Click</b> / <b>J</b> fire &nbsp; hold <b>right mouse</b> aim &nbsp; <b>X</b> reload &nbsp; <b>Q</b> next weapon<br />
+			grenades: hold <b>Click</b> / <b>J</b> longer to throw higher and further, let go to throw<br />
+			<b>Shift</b> boost &nbsp; <b>B</b> horn (busina) &nbsp; <b>C</b> change the view &nbsp; <b>R</b> reset to road<br />
+			<b>M</b> mute &nbsp; <b>H</b> show / hide this help &nbsp; <b>F2</b> screenshot &nbsp; click the view: the camera follows the mouse (Esc frees it)<br />
+			<b>N</b> / click the minimap: the big map (click a place for a waypoint) · gamepad supported<br />
+			online: <b>Y</b> chat &nbsp; <b>Tab</b> the players online (message one alone, a waypoint to them, mute)
 			</div>
 		</div>
 
@@ -115,6 +114,7 @@
 				<div id="vehicle-health" class="status-bar" title="Vehicle" hidden><div id="vehicle-health-bar"></div></div>
 				<div id="breath" class="status-bar" title="Breath" hidden><div id="breath-bar"></div></div>
 			</div>
+			<div id="helmet" class="status-bar" title="Helmet" hidden><div id="helmet-bar"></div></div>
 			<div id="health" class="status-bar" title="Health"><div id="health-bar"></div></div>
 			<div id="money" title="Your money"><span id="money-value">₱00000000</span><span id="money-delta" hidden></span></div>
 			<div id="status-stars" title="Wanted level"><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i></div>
@@ -122,6 +122,8 @@
 
 		<!-- with a gun on foot: where the shot goes (aiming: the middle of the screen) -->
 		<div id="crosshair" hidden><i></i><i></i><i></i><i></i></div>
+		<!-- a grenade held back (the throw button held): how hard it will go, the longer the higher and further -->
+		<div id="throw-power" hidden><i></i></div>
 		<div id="scope" hidden></div>
 
 		<!-- desktop: full screen (camera, road and sound are in Menu > Help) -->
@@ -176,7 +178,7 @@
 			<button type="button" id="pick-up" tabindex="-1" hidden><span>Pick up</span><kbd>G</kbd></button>
 		</div>
 		<!-- on a tricycle or a two-wheeler: take fares (T). Small and at the side, out of the way -->
-		<button type="button" id="duty" tabindex="-1" title="Mamasada – take fares (T)" hidden><span>Mamasada</span><kbd>T</kbd></button>
+		<button type="button" id="duty" tabindex="-1" title="Mission: Mamasada – take fares (T)" hidden><span>Mission</span><kbd>T</kbd></button>
 		<div id="attribution"></div>
 
 		<!-- phones and tablets: left thumb steers / walks, right thumb the pedals, gear and buttons (keys in data-key) -->
@@ -259,10 +261,10 @@
 		<div class="area-card"><span id="area-sub"></span><b id="area-name"></b></div>
 	</div>
 
-	<!-- the pause menu (Menu or Esc in the game), a game's menu: the key art (ChatGPT, from the NGANI GAME
+	<!-- the pause menu (Menu or Esc in the game), a game's menu: the key art (ChatGPT, from the PHdesk
 	     brand characters) fills the screen; a dark panel on the left holds the logo and the choices -->
 	<div id="pause" hidden role="dialog" aria-modal="true" aria-label="Paused">
-		<img id="pause-art" src="./intro/menu.jpg?v=3" alt="" draggable="false" />
+		<img id="pause-art" src="./intro/menu.jpg?v=3" loading="lazy" alt="" draggable="false" />
 		<aside class="pause-panel">
 			<div class="pa-logo" role="img" aria-label="NGANI GAME">
 				<img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" />
@@ -275,6 +277,7 @@
 				<button type="button" class="pause-btn" data-action="settings">Settings</button>
 				<button type="button" class="pause-btn" data-action="cheats">Cheats</button>
 				<button type="button" class="pause-btn" data-action="help">Help</button>
+				<button type="button" class="pause-btn" data-action="title">Main menu</button>
 				<button type="button" class="pause-btn" data-action="leave" hidden>Leave match</button>
 				<button type="button" class="pause-btn" data-action="exit">Exit game</button>
 			</nav>
@@ -309,6 +312,8 @@
 					<span><i class="lg-drop"></i>Drop-off</span>
 					<span id="bigmap-lg-end" hidden><i class="lg-end"></i>End of route</span>
 					<span><i class="lg-way"></i>Waypoint</span>
+					<span><i class="lg-helmet"></i>Helmets</span>
+					<span><i class="lg-barber"></i>Barber</span>
 				</div>
 				<button type="button" id="bigmap-me" class="bigmap-me" title="Back to you" aria-label="Back to you"><i data-icon="locate"></i></button>
 				<div id="bigmap-pin" class="bigmap-pin" hidden>
@@ -316,12 +321,12 @@
 					<button type="button" id="bigmap-teleport">Teleport here</button>
 					<button type="button" id="bigmap-clear">Remove</button>
 				</div>
-				<div id="bigmap-hint"><span class="key-only">Click – waypoint · Scroll – zoom · N / Esc – close</span><span class="touch-only">Tap – waypoint · Pinch – zoom</span></div>
+				<div class="bigmap-hint"><span class="key-only">Click – waypoint · Scroll – zoom · N / Esc – close</span><span class="touch-only">Tap – waypoint · Pinch – zoom</span></div>
 			</div>
 		</div>
 	</div>
 
-	<!-- the opening screen: key art (ChatGPT, from the NGANI GAME brand characters) + the NGANI GAME logo -->
+	<!-- the opening screen: key art (ChatGPT, from the PHdesk brand characters) + the PHdesk Auto logo -->
 	<!-- Exit game where the page may not close itself (a browser tab, some phones): a goodbye -->
 	<div id="bye" role="dialog" aria-labelledby="bye-title" hidden>
 		<div class="bye-card">
@@ -336,6 +341,7 @@
 		<div class="title-shade"></div>
 		<div class="title-flash"></div>
 		<button type="button" id="title-sound" class="title-sound" aria-label="Music: tap to turn on"><i data-icon="sound-off"></i></button>
+		<button type="button" id="title-settings" class="title-settings" aria-label="Settings" title="Settings"><i data-icon="settings"></i></button>
 		<div class="pa-logo" role="img" aria-label="NGANI GAME">
 			<img class="pa-phdesk" src="./brand/phdesk-logo-white.png" alt="" draggable="false" />
 			<div class="pa-auto">Auto</div>
@@ -343,9 +349,10 @@
 		</div>
 		<nav class="title-menu" aria-label="Main menu">
 			<button type="button" id="title-play" class="title-btn primary">Play</button>
-			<button type="button" id="title-settings" class="title-btn">Settings</button>
+			<button type="button" id="title-deathmatch" class="title-btn" hidden style="display:none"></button>
+			<button type="button" id="title-streetball" class="title-btn">Streetball</button>
 		</nav>
-		<div class="title-hint"><span class="key-only">Press <b>Enter</b> to play</span><span class="touch-only">Tap <b>Play</b></span></div>
+		<div class="title-hint"><span class="key-only">Press <b>Enter</b> to play</span><span class="touch-only">Tap <b>Play</b> to start</span></div>
 	</div>
 
 	<div id="setup" hidden>
@@ -391,6 +398,7 @@
 					</select>
 				</label>
 			</div>
+			<p class="field note"><small><i data-icon="players"></i> Online play is protected by reCAPTCHA: the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</small></p>
 
 			<label class="field">
 				<span><i data-icon="settings"></i>Quality <small>(laggy? lower it)</small></span>
@@ -411,6 +419,27 @@
 	</div>
 
 	<!-- Menu > Cheats, over the pause menu: a code box in the Settings' look -->
+	<!-- through a door: the screen from black -->
+	<div id="fade" aria-hidden="true"></div>
+
+	<!-- at a shop's counter (the yellow marker inside): what it sells -->
+	<div id="shop" hidden role="dialog" aria-modal="true" aria-labelledby="shop-name">
+		<div class="shop-card">
+			<div class="shop-head">
+				<div>
+					<small id="shop-kind">Store</small>
+					<h1 id="shop-name">Store</h1>
+				</div>
+				<span id="shop-money" title="Your money">₱0</span>
+			</div>
+			<ul id="shop-items"></ul>
+			<div class="shop-foot">
+				<p id="shop-status" aria-live="polite"></p>
+				<button type="button" id="shop-leave">Leave <kbd>Esc</kbd></button>
+			</div>
+		</div>
+	</div>
+
 	<div id="cheats" hidden role="dialog" aria-modal="true" aria-labelledby="cheats-title">
 		<form id="cheats-form" class="card" autocomplete="off" novalidate>
 			<div class="card-head">
@@ -428,6 +457,62 @@
 			</div>
 			<button type="button" id="cheats-resume" class="primary save-play"><span>Resume</span><i data-icon="play"></i></button>
 		</form>
+	</div>
+
+	<!-- before the first game: the name other players will know him by -->
+	<div id="deathmatch" hidden>
+		<div class="card">
+			<div class="card-head">
+				<h1>Deathmatch</h1>
+				<button type="button" id="dm-close" class="card-close" aria-label="Back"><i data-icon="close"></i></button>
+			</div>
+			<div class="dm-tabs" role="tablist">
+				<button type="button" class="dm-tab active" data-tab="create" role="tab">Create</button>
+				<button type="button" class="dm-tab" data-tab="join" role="tab">Join</button>
+			</div>
+			<div class="dm-pane" data-pane="create">
+				<p class="lead">Pick the place to fight in (it is fenced round) and how big the teams are: red against blue, 5v5 at most. Only those you give the room code to can join.</p>
+				<div id="dm-maps" class="dm-maps" role="radiogroup" aria-label="Map"></div>
+				<figure id="dm-banner" class="dm-banner">
+					<img id="dm-banner-img" alt="" draggable="false" />
+					<span class="dm-banner-mark" aria-hidden="true">?</span>
+					<figcaption><b id="dm-banner-name"></b><small id="dm-banner-about"></small></figcaption>
+				</figure>
+				<div class="dm-row">
+					<label class="field">
+						<span>Teams</span>
+						<select id="dm-size"></select>
+					</label>
+					<label class="field">
+						<span>Match time</span>
+						<select id="dm-minutes"></select>
+					</label>
+				</div>
+				<button type="button" id="dm-create" class="primary"><span>Create room</span></button>
+				<div id="dm-made" class="dm-made" hidden>
+					<div class="dm-code-row"><span>Room code</span><b id="dm-code"></b><button type="button" id="dm-copy" class="dm-copy">Copy</button></div>
+					<p class="dm-pick">Pick your team and go in. The others can join once you're in.</p>
+					<div class="dm-sides dm-start">
+						<button type="button" class="dm-side" data-side="a" data-start>Start on Red</button>
+						<button type="button" class="dm-side" data-side="b" data-start>Start on Blue</button>
+					</div>
+				</div>
+			</div>
+			<div class="dm-pane" data-pane="join" hidden>
+				<p class="lead">Type the room code that the one who made the room gave you.</p>
+				<label class="field">
+					<span>Room code</span>
+					<input id="dm-join-code" type="text" maxlength="7" placeholder="e.g. K7P2Q" autocomplete="off" spellcheck="false" enterkeyhint="go" />
+				</label>
+				<button type="button" id="dm-join" class="primary save-play"><span>Join</span><i data-icon="play"></i></button>
+				<div id="dm-sides" class="dm-sides" hidden>
+					<button type="button" class="dm-side" data-side="a"></button>
+					<button type="button" class="dm-side" data-side="b"></button>
+				</div>
+			</div>
+			<p id="dm-status" class="dm-status" hidden></p>
+			<p class="fine"><i data-icon="info"></i> Everyone starts bare-handed: pick up the supplies that drop in waves (guns, fire and smoke grenades, first-aid kits). No cheats.</p>
+		</div>
 	</div>
 
 	<div id="name-prompt" hidden>
